@@ -3,7 +3,7 @@ title Student Registration System - Sequence Diagram
 
 actor Student
 participant "Registration System" as System
-database "Student Database" as DB
+database "Student Database" as DB 
 
 Student -> System: Open Registration System
 System --> Student: Display Login Page
