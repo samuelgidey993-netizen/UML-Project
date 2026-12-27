@@ -1,0 +1,34 @@
+@startuml
+title Student Registration System - Sequence Diagram
+
+actor Student
+participant "Registration System" as System
+database "Student Database" as DB
+
+Student -> System: Open Registration System
+System --> Student: Display Login Page
+
+Student -> System: Enter Username and Password
+System -> DB: Verify Credentials
+DB --> System: Return Verification Result
+
+alt Credentials Valid
+    System --> Student: Display Dashboard
+
+    Student -> System: Select Course
+    System -> DB: Check Course Availability
+    DB --> System: Return Availability
+
+    alt Course Available
+        System -> DB: Save Registration
+        DB --> System: Registration Saved
+        System --> Student: Display Success Message
+    else Course Unavailable
+        System --> Student: Display Course Unavailable
+    end
+
+else Invalid Credentials
+    System --> Student: Display Login Error
+end
+
+@enduml

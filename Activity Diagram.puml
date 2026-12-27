@@ -1,0 +1,39 @@
+@startuml
+title Student Registration Activity Diagram
+
+start
+
+:Open Registration System;
+
+:Enter Username and Password;
+
+:Validate Login;
+
+if (Credentials Correct?) then (Yes)
+
+    :Display Dashboard;
+
+    :Select Course;
+
+    :Check Course Availability;
+
+    if (Course Available?) then (Yes)
+
+        :Register Student;
+        :Save Registration;
+        :Display Success Message;
+
+    else (No)
+
+        :Display Course Unavailable Message;
+
+    endif
+
+else (No)
+
+    :Display Login Error;
+
+endif
+
+stop
+@enduml

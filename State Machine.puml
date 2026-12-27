@@ -1,0 +1,28 @@
+@startuml
+title Student Registration - State Machine Diagram
+
+[*] --> Unregistered
+
+Unregistered --> Registered : Submit Registration
+
+Registered --> Pending : Submit Documents
+
+Pending --> Approved : Documents Verified
+
+Pending --> Rejected : Documents Invalid
+
+Rejected --> Pending : Resubmit Documents
+
+Approved --> Enrolled : Select Courses
+
+Enrolled --> Active : Begin Semester
+
+Active --> Graduated : Complete All Requirements
+
+Active --> Suspended : Violate Academic Rules
+
+Suspended --> Active : Suspension Lifted
+
+Graduated --> [*]
+
+@enduml

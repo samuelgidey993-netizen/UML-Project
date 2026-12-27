@@ -1,0 +1,51 @@
+@startuml
+title Student Management System - Class Diagram
+
+class Student {
+    - studentId: int
+    - name: String
+    - email: String
+    - phone: String
+    + register(): void
+    + updateProfile(): void
+    + viewCourses(): void
+}
+
+class Course {
+    - courseId: int
+    - courseName: String
+    - creditHour: int
+    + addCourse(): void
+    + removeCourse(): void
+}
+
+class Instructor {
+    - instructorId: int
+    - name: String
+    - email: String
+    + teachCourse(): void
+    + assignGrade(): void
+}
+
+class Department {
+    - departmentId: int
+    - departmentName: String
+    + addCourse(): void
+    + assignInstructor(): void
+}
+
+class Enrollment {
+    - enrollmentId: int
+    - enrollmentDate: Date
+    - grade: String
+    + enrollStudent(): void
+    + updateGrade(): void
+}
+
+Student "1" -- "*" Enrollment
+Course "1" -- "*" Enrollment
+Instructor "1" -- "*" Course
+Department "1" -- "*" Course
+Department "1" -- "*" Instructor
+
+@enduml
